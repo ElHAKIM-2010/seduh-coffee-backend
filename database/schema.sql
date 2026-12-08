@@ -77,6 +77,17 @@ CREATE TABLE IF NOT EXISTS `payment_confirmations` (
   CONSTRAINT `payment_confirmations_ibfk_2` FOREIGN KEY (`admin_id`) REFERENCES `users` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+CREATE TABLE IF NOT EXISTS `tables` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `number` varchar(20) NOT NULL,
+  `capacity` int NOT NULL DEFAULT 2,
+  `status` enum('available','occupied','maintenance') DEFAULT 'available',
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `number` (`number`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
 CREATE TABLE IF NOT EXISTS `order_idempotency` (
   `idempotency_key` varchar(128) NOT NULL,
   `user_id` int NOT NULL,

@@ -6,6 +6,8 @@ import authRoutes from "./routes/auth.route";
 import menuRoutes from "./routes/menu.route";
 import orderRoutes from "./routes/order.route";
 import paymentRoutes from "./routes/payment.route";
+import tableRoutes from "./routes/table.route";
+import dashboardRoutes from "./routes/dashboard.route";
 
 const app = express();
 
@@ -63,6 +65,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/menus", menuRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/payments", paymentRoutes);
+app.use("/api/tables", tableRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
 app.get("/", (_req, res) => {
   res.json({

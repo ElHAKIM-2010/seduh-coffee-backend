@@ -21,6 +21,7 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "seed:admin": "tsx src/scripts/seed-admin.ts",
+    "seed:data": "tsx src/scripts/seed-data.ts",
     "test": "tsx --test src/tests/api.test.ts"
   }
 }
